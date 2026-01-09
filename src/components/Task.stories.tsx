@@ -8,12 +8,13 @@ export const ActionsData = {
 };
 
 const meta = {
-  component: Task,
-  title: 'Task',
-  tags: ['autodocs'],
+  component: Task, // the component itself
+  title: 'Task', // how to group or categorize component in Storybook sidebar
+  tags: ['autodocs'], // to automatically generate documentation for our components
   // our exports that end in "Data" are note stories
-  excludeStories: /.*Data$/,
-  args: {
+  excludeStories: /.*Data$/, // additional information required by the story but should not be rendered in Storybook
+  args: { 
+    // define the action args that the component expects to mock out the custom events
     ...ActionsData,
   },
 } satisfies Meta<typeof Task>;

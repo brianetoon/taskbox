@@ -13,6 +13,7 @@ export default function Task({
 }: TaskProps) {
   return (
     <div className={`list-item ${state}`}>
+      {/* checkbox */}
       <label
         htmlFor={`archiveTask-${id}`}
         aria-label={`archiveTask-${id}`}
@@ -28,7 +29,12 @@ export default function Task({
         <span className="checkbox-custom" onClick={() => onArchiveTask(id)} />
       </label>
 
-      <label htmlFor={`title-${id}`} aria-label={title} className="title">
+      {/* task title */}
+      <label 
+        htmlFor={`title-${id}`} 
+        aria-label={title} 
+        className="title"
+      >
         <input
           type="text"
           value={title}
@@ -38,6 +44,8 @@ export default function Task({
           placeholder="Input title"
         />
       </label>
+
+      {/* pin button */}
       {state !== "TASK_ARCHIVED" && (
         <button
           className="pin-button"
