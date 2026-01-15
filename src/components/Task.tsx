@@ -1,5 +1,8 @@
 import { TaskData } from '../interfaces';
 
+// Task is a "Dumb" Component 
+// You pass it a task, it renders it. Easy to test.
+
 interface TaskProps {
   task: TaskData,
   onArchiveTask: (id: string) => void,
