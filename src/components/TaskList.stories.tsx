@@ -1,28 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TaskData } from '../interfaces';
 import { MockStore } from '../lib/Mockstore';
-import { MockedState } from '../lib/mockState';
-import { TaskBoxState } from '../interfaces';
+import { MockedState } from '../lib/mockedState';
 import TaskList from './TaskList';
-import * as TaskStories from './Task.stories';
 
 // This file is where you prove the TaskList UI works without running the whole app
 // By passing different taskboxState props into the Mockstore (e.g. status 'loading')
 // you can instantly toggle between different UI states in Storybook
-
-// A super-simple mock of the state of the store
-// export const MockedState: TaskBoxState = {
-//   tasks: [
-//     { ...TaskStories.Default.args.task, id: '1', title: 'Task 1' },
-//     { ...TaskStories.Default.args.task, id: '2', title: 'Task 2' },
-//     { ...TaskStories.Default.args.task, id: '3', title: 'Task 3' },
-//     { ...TaskStories.Default.args.task, id: '4', title: 'Task 4' },
-//     { ...TaskStories.Default.args.task, id: '5', title: 'Task 5' },
-//     { ...TaskStories.Default.args.task, id: '6', title: 'Task 6' },
-//   ] as TaskData[],
-//   status: 'idle',
-//   error: null,
-// };
 
 const meta = {
   component: TaskList,

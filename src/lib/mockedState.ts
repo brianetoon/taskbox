@@ -1,6 +1,7 @@
 import { TaskBoxState } from '../interfaces';
 import * as TaskStories from '../components/Task.stories';
 
+// A super-simple mock of the state of the store
 export const MockedState: TaskBoxState = {
   tasks: [
     { ...TaskStories.Default.args.task, id: '1', title: 'Task 1' },
