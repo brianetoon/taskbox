@@ -15,7 +15,7 @@ export default function TaskList() {
       ...state.taskbox.tasks.filter((t) => t.state !== 'TASK_PINNED'),
     ];
     const filteredTasks = tasksInOrder.filter(
-      (t) => t.state === "TASK_INBOX" || t.state === 'TASK_PINNED'
+      (t) => t.state === 'TASK_INBOX' || t.state === 'TASK_PINNED'
     );
     return filteredTasks;
   });
@@ -72,6 +72,7 @@ export default function TaskList() {
     );
   }
 
+  // with tasks state
   return (
     <div className="list-items">
       {tasks.map((task) => (

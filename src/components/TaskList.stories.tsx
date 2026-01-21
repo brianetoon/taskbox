@@ -71,6 +71,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   // story() represents the TaskList component
+  // This is then passed as children into the Mockstore component
   // decorator says: "before you render TaskList wrap it inside Mockstore w/ MockedState data"
   decorators: [
     (story) => <Mockstore taskboxState={MockedState}>{story()}</Mockstore>,
