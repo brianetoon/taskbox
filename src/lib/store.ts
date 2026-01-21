@@ -2,7 +2,7 @@
  * A simple redux store/actions/reducer implementation.
  * A true app would be more complex and separated into different files.
  */
-import type { TaskData } from '../interfaces';
+import { TaskData, TaskBoxState } from '../interfaces';
 
 import { 
   configureStore, 
@@ -11,11 +11,11 @@ import {
   type PayloadAction, 
 } from '@reduxjs/toolkit';
 
-interface TaskBoxState {
-  tasks: TaskData[];
-  status: 'idle' | 'loading' | 'failed' | 'succeeded';
-  error: string | null;
-}
+// interface TaskBoxState {
+//   tasks: TaskData[];
+//   status: 'idle' | 'loading' | 'failed' | 'succeeded';
+//   error: string | null;
+// }
 
 /*
  * The initial state of our store when the app loads.
