@@ -5,7 +5,7 @@ import store from '../lib/store';
 
 import { waitFor, waitForElementToBeRemoved } from 'storybook/test';
 import { http, HttpResponse } from 'msw';
-import { MockStore } from '../lib/Mockstore';
+import { MockStore } from '../lib/MockStore';
 import { MockedState } from '../lib/mockedState';
 
 const meta = {
