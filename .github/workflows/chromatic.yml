@@ -1,7 +1,7 @@
 # Workflow name
 name: 'Chromatic Deployment'
 
-# Event for the workflow: Run every time you push code
+# Event for the workflow
 on: push
 
 # List of jobs
@@ -13,16 +13,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # fetch-depth: 0 is required for Chromatic to find the git history
           fetch-depth: 0
-      
+
+      # 1. Force the virtual machine to use your version of Node
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22 # Change this to 18, 20, or 22 to match your 'node -v'
+          cache: 'npm'    # This makes subsequent runs much faster
+
+      # 2. Use npm install (standard for most Intro to Storybook users)
       - name: Install dependencies
         run: npm install
 
-      #👇 Adds Chromatic as a step in the workflow
+      # 3. Run the Chromatic action
       - name: Run Chromatic
         uses: chromaui/action@latest
         with:
-          # This pulls from the "Secret Vault" we set up on GitHub
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           token: ${{ secrets.GITHUB_TOKEN }}
