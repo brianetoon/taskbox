@@ -45,6 +45,7 @@ export default function Task({
           name="title"
           id={`title-${id}`}
           placeholder="Input title"
+          style={{ backgroundColor: '#a2ffc7' }}
         />
       </label>
 
